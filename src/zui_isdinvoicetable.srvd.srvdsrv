@@ -1,0 +1,5 @@
+@ObjectModel.leadingEntity.name: 'ZI_IsdInvoiceTable_S'
+define service ZUI_ISDINVOICETABLE {
+  expose ZI_ISDINVOICETABLE_S as IsdInvoiceTableAll;
+  expose ZI_ISDINVOICETABLE as IsdInvoiceTable;
+}

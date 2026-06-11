@@ -1,0 +1,35 @@
+{
+  "formatVersion": "2",
+  "header": {
+    "description": "ISD Print",
+    "originalLanguage": "en",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "generalInformation": {
+    "appType": "ui5",
+    "catalogId": "SAP_TC_UI5_REPO_UIAD",
+    "targetMappingTitle": "ISD Print"
+  },
+  "ui5AppDetails": {
+    "appId": "zisdprint"
+  },
+  "navigation": {
+    "targetMappingId": "UI5R_0B44C7184540BA5EF967B9837CC929503E640D9A_TM",
+    "semanticObject": "zisdprint5",
+    "action": "display",
+    "desktop": true,
+    "tablet": true,
+    "phone": true
+  },
+  "tiles": [
+    {
+      "id": "UI5R_0B44C7184540BA5EF967B9837CC929503E640D9A_AL",
+      "tileType": "static",
+      "isDefault": true,
+      "standard": {
+        "title": "ISD Print",
+        "subtitle": "FI"
+      }
+    }
+  ]
+}

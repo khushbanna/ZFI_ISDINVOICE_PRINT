@@ -1,0 +1,97 @@
+@Metadata.layer: #CUSTOMER
+@UI: {
+  headerInfo: {
+    typeName: 'IsdInvoiceTable', 
+    typeNamePlural: 'IsdInvoiceTables', 
+    title: {
+      type: #STANDARD, 
+      label: 'ISD Invoice Table', 
+      value: 'BusinessPlace'
+    }
+  }
+}
+annotate view ZI_IsdInvoiceTable with
+{
+  @UI.identification: [ {
+    position: 1 
+  } ]
+  @UI.lineItem: [ {
+    position: 1 
+  } ]
+  @UI.facet: [ {
+    id: 'ZI_IsdInvoiceTable', 
+    purpose: #STANDARD, 
+    type: #IDENTIFICATION_REFERENCE, 
+    label: 'ISD Invoice Table', 
+    position: 1 
+  } ]
+  BusinessPlace;
+  
+  @UI.identification: [ {
+    position: 2 
+  } ]
+  @UI.lineItem: [ {
+    position: 2 
+  } ]
+  CompanyCode;
+  
+  @UI.identification: [ {
+    position: 3 , 
+    label: 'State'
+  } ]
+  @UI.lineItem: [ {
+    position: 3 , 
+    label: 'State'
+  } ]
+  State;
+  
+  @UI.identification: [ {
+    position: 4 , 
+    label: 'City'
+  } ]
+  @UI.lineItem: [ {
+    position: 4 , 
+    label: 'City'
+  } ]
+  City;
+  
+  @UI.identification: [ {
+    position: 5 , 
+    label: 'StateName'
+  } ]
+  @UI.lineItem: [ {
+    position: 5 , 
+    label: 'StateName'
+  } ]
+  StateName;
+  
+  @UI.identification: [ {
+    position: 6 , 
+    label: 'Address'
+  } ]
+  @UI.lineItem: [ {
+    position: 6 , 
+    label: 'Address'
+  } ]
+  Address;
+  
+  @UI.identification: [ {
+    position: 7 , 
+    label: 'Gstin'
+  } ]
+  @UI.lineItem: [ {
+    position: 7 , 
+    label: 'Gstin'
+  } ]
+  Gstin;
+  
+  @UI.identification: [ {
+    position: 8 , 
+    label: 'PanNo'
+  } ]
+  @UI.lineItem: [ {
+    position: 8 , 
+    label: 'PanNo'
+  } ]
+  PanNo;
+}

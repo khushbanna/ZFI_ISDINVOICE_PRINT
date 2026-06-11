@@ -1,0 +1,82 @@
+managed with additional save implementation in class ZBP_I_ISDINVOICETABLE_S unique;
+strict;
+with draft;
+define behavior for ZI_IsdInvoiceTable_S alias IsdInvoiceTableAll
+draft table ZFI_ISDINV__D_S
+with unmanaged save
+lock master total etag LastChangedAtMax
+authorization master( global )
+
+{
+  field ( readonly )
+   SingletonID;
+
+  field ( features : instance )
+   TransportRequestID;
+
+  field ( notrigger )
+   SingletonID,
+   LastChangedAtMax;
+
+
+  update;
+  internal create;
+  internal delete;
+
+  draft action ( features : instance ) Edit with additional implementation;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+  action ( features : instance ) SelectCustomizingTransptReq parameter D_SelectCustomizingTransptReqP result [1] $self;
+
+  association _IsdInvoiceTable { create ( features : instance ); with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; }
+
+  side effects {
+    action SelectCustomizingTransptReq affects $self;
+  }
+  }
+
+define behavior for ZI_IsdInvoiceTable alias IsdInvoiceTable ##UNMAPPED_FIELD
+persistent table ZFI_ISDINV_TABLE
+draft table ZFI_ISDINV_TA_D
+lock dependent by _IsdInvoiceTableAll
+authorization dependent by _IsdInvoiceTableAll
+
+{
+  field ( mandatory : create )
+   BusinessPlace,
+   CompanyCode;
+
+  field ( readonly )
+   SingletonID;
+
+  field ( readonly : update )
+   BusinessPlace,
+   CompanyCode;
+
+  field ( notrigger )
+   SingletonID;
+
+
+  update( features : global );
+  delete( features : global );
+
+  mapping for ZFI_ISDINV_TABLE
+  {
+    BusinessPlace = BUSINESS_PLACE;
+    CompanyCode = COMPANY_CODE;
+    State = STATE;
+    City = CITY;
+    StateName = STATE_NAME;
+    Address = ADDRESS;
+    Gstin = GSTIN;
+    PanNo = PAN_NO;
+  }
+
+  association _IsdInvoiceTableAll { with draft; }
+
+  validation ValidateTransportRequest on save ##NOT_ASSIGNED_TO_DETACT { create; update; delete; }
+}
